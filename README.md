@@ -13,11 +13,23 @@ npm start
 
 API endpoints:
 
-- `GET /api/expenses` — list expenses
-- `GET /api/expenses/:id` — get expense
+- `GET /api/expenses` — list expenses with optional filters and pagination
+- `GET /api/expenses/summary?groupBy=category|month` — get totals grouped by category or month
+- `GET /api/expenses/:id` — get expense by ID
 - `POST /api/expenses` — create expense (json body)
 - `PUT /api/expenses/:id` — update expense
 - `DELETE /api/expenses/:id` — delete expense
+
+Filter query parameters on `GET /api/expenses`:
+
+- `category`
+- `search` (searches description and category)
+- `startDate`
+- `endDate`
+- `minAmount`
+- `maxAmount`
+- `page` (default 1)
+- `limit` (default 20)
 
 Example create body:
 
